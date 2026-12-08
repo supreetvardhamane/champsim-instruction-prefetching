@@ -2,26 +2,50 @@
 """Geometric mean speed-up and deterministic percentile bootstrap intervals."""
 import argparse
 import csv
+import itertools
 import math
 from pathlib import Path
 
-import numpy as np
+try:
+    import numpy as np
+except ImportError:  # Keep the preregistered analysis runnable on a stdlib-only host.
+    np = None
 
 
 def gmean(values):
-    x = np.asarray(values, dtype=float)
-    if x.size == 0 or np.any(~np.isfinite(x)) or np.any(x <= 0):
+    x = [float(value) for value in values]
+    if not x or any(not math.isfinite(value) or value <= 0 for value in x):
         raise ValueError("geometric mean requires finite, positive observations")
-    return float(np.exp(np.mean(np.log(x))))
+    return math.exp(sum(math.log(value) for value in x) / len(x))
 
 
 def boot_ci(values, n_boot=10_000, seed=20261210):
-    x = np.asarray(values, dtype=float)
-    if x.size == 0:
+    x = [float(value) for value in values]
+    if not x:
         raise ValueError("cannot bootstrap an empty sample")
-    rng = np.random.default_rng(seed)
-    estimates = np.array([gmean(x[rng.integers(0, x.size, x.size)]) for _ in range(n_boot)])
-    return gmean(x), float(np.percentile(estimates, 2.5)), float(np.percentile(estimates, 97.5))
+    if np is not None:
+        rng = np.random.default_rng(seed)
+        estimates = [gmean([x[i] for i in rng.integers(0, len(x), len(x))]) for _ in range(n_boot)]
+    elif len(x) <= 6:
+        # Exact nonparametric bootstrap distribution; for the six-trace pilot
+        # this is only 6^6 = 46,656 samples and avoids a third-party dependency.
+        estimates = [gmean(sample) for sample in itertools.product(x, repeat=len(x))]
+    else:
+        import random
+        rng = random.Random(seed)
+        estimates = [gmean([rng.choice(x) for _ in x]) for _ in range(n_boot)]
+    estimates.sort()
+
+    def percentile(q):
+        position = (len(estimates) - 1) * q
+        lower = math.floor(position)
+        upper = math.ceil(position)
+        fraction = position - lower
+        return estimates[lower] * (1 - fraction) + estimates[upper] * fraction
+
+    low = percentile(0.025)
+    high = percentile(0.975)
+    return gmean(x), low, high
 
 
 def main():
