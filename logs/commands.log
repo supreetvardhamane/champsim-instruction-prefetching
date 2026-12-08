@@ -1,3 +1,5 @@
 2026-12-08  Read implementation plan: /home/supreet/Downloads/P07 Agent Implementation Plan.md
 2026-12-08  Created /home/supreet/abl2-p07 directory structure.
 2026-12-08  Literature DOI/publisher search performed through the web tool; see docs/literature_table.md.
+2026-12-08  B: drew 40 seeded candidates (seed 20261208) -> traces/candidates.txt, urls_candidates.txt
+2026-12-08  B: implemented build recipe, selection, run_all, config-diff and determinism checkers, baseline report

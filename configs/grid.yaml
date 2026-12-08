@@ -1,0 +1,78 @@
+# Variant grid (Phase 5). run_all.py reads this file.
+# `status: ready` = overlay + module exist; `status: pending` = owned by the
+# teammate named in `owner` and enabled when they land it.
+# `frozen: true` marks the variant chosen per family after training-tuning;
+# only frozen variants run on the held-out traces.
+
+variants:
+  - name: l1i_nextline_d1
+    executable: 1C.fullBW.l1i_nextline_d1
+    family: nextline
+    overlay: configs/overlays/l1i_nextline_d1.json
+    param: L1I_NEXTLINE_DISTANCE=1
+    status: ready
+    frozen: false
+
+  - name: l1i_nextline_d2
+    executable: 1C.fullBW.l1i_nextline_d2
+    family: nextline
+    overlay: configs/overlays/l1i_nextline_d2.json
+    param: L1I_NEXTLINE_DISTANCE=2
+    status: ready
+    frozen: false
+
+  - name: l1i_nextline_d4
+    executable: 1C.fullBW.l1i_nextline_d4
+    family: nextline
+    overlay: configs/overlays/l1i_nextline_d4.json
+    param: L1I_NEXTLINE_DISTANCE=4
+    status: ready
+    frozen: false
+
+  - name: l1i_fdip_L2_q16
+    executable: 1C.fullBW.l1i_fdip_L2_q16
+    family: fdip
+    overlay: configs/overlays/l1i_fdip_L2_q16.json
+    status: pending
+    owner: teammate-d
+    frozen: false
+
+  - name: l1i_fdip_L2_q32
+    executable: 1C.fullBW.l1i_fdip_L2_q32
+    family: fdip
+    overlay: configs/overlays/l1i_fdip_L2_q32.json
+    status: pending
+    owner: teammate-d
+    frozen: false
+
+  - name: l1i_fdip_L4_q16
+    executable: 1C.fullBW.l1i_fdip_L4_q16
+    family: fdip
+    overlay: configs/overlays/l1i_fdip_L4_q16.json
+    status: pending
+    owner: teammate-d
+    frozen: false
+
+  - name: l1i_fdip_L4_q32
+    executable: 1C.fullBW.l1i_fdip_L4_q32
+    family: fdip
+    overlay: configs/overlays/l1i_fdip_L4_q32.json
+    status: pending
+    owner: teammate-d
+    frozen: false
+
+  - name: l1i_eip_s64_c2
+    executable: 1C.fullBW.l1i_eip_s64_c2
+    family: eip
+    overlay: configs/overlays/l1i_eip_s64_c2.json
+    status: pending
+    owner: teammate-c
+    frozen: false
+
+  - name: l1i_eip_s128_c2
+    executable: 1C.fullBW.l1i_eip_s128_c2
+    family: eip
+    overlay: configs/overlays/l1i_eip_s128_c2.json
+    status: pending
+    owner: teammate-c
+    frozen: false
