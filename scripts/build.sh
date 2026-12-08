@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Teammate B: build the DPC-4 baseline ChampSim binary (vcpkg route, pinned commit).
+# Tejesh C (Teammate B): build the DPC-4 baseline ChampSim binary (vcpkg route, pinned commit).
 # Usage: bash scripts/build.sh           (from the repo root)
 # Log:   logs/build_baseline.log (tee'd by the caller: bash scripts/build.sh 2>&1 | tee logs/build_baseline.log)
 set -euo pipefail

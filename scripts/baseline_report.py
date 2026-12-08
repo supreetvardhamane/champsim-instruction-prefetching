@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Phase 3: baseline evidence (Teammate B).
+"""Phase 3: baseline evidence (Tejesh C, Teammate B).
 
 Generates docs/baseline_report.md and results/figures/fig_baseline_mpki_ipc.png
 from the survey CSV, the trace selection and the pinned baseline config.

@@ -1,4 +1,4 @@
-# Shared build recipe (Teammate B — Day 1 morning sync point)
+# Shared build recipe (Tejesh C, Teammate B — Day 1 morning sync point)
 
 Every runner (B, C, D) uses exactly this recipe so the baseline binary, window
 and config are identical everywhere. A's tasks never require a build.

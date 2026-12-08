@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""One-command driver (Teammate B): build -> survey -> select -> report ->
+"""One-command driver (Tejesh C, Teammate B): build -> survey -> select -> report ->
 tune -> freeze -> held-out -> parse -> figures.
 
 Design rules (plan section 4, phases 1-6):
