@@ -1,0 +1,6 @@
+{
+  "executable_name": "1C.fullBW.l1i_nextline_d2",
+  "L1I": {
+    "prefetcher": "l1i_nextline_d2"
+  }
+}

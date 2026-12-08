@@ -1,0 +1,3 @@
+trace,prefetcher,split,speedup,accuracy,coverage
+DUMMY_TRACE_1,nextline_d1,train,1.02,0.50,0.20
+DUMMY_TRACE_2,nextline_d1,train,0.98,0.40,0.10

@@ -1,3 +1,36 @@
 # ABL2 Project P07: L1I instruction prefetching
 
-Project workspace for comparing next-line, FDIP-style, and entangling-style L1I prefetchers on DPC-4 `gtrace_v2` traces. Current status and implementation limits will be documented in the incoming Teammate A work branch.
+This repository is the implementation workspace for comparing next-line, FDIP-style, and entangling-style L1I prefetchers on DPC-4 `gtrace_v2` traces. It is an empirical study; the FDIP and EIP implementations are planned approximations and must document their deviations.
+
+## Current status
+
+Teammate A's next-line module skeleton, analysis utilities, and documentation are being prepared. No pinned ChampSim checkout, traces, baseline run outputs, prefetcher results, or plots are present yet. Consequently there are no experimental findings in this repository. Do not treat `tests/dummy_metrics.csv` as experiment data.
+
+## Layout
+
+- `modules/prefetcher/l1i_nextline/`: next-line module source.
+- `scripts/`: storage accounting, raw-stat normalization, bootstrap summary, and plot generation.
+- `tests/dummy_metrics.csv`: synthetic data for checking expected CSV shape only; never copy it into `results/`.
+- `docs/`: walkthrough, literature verification notes, cautious gap statement, and report assembly guidance.
+- `results/`: reserved for authentic raw and derived outputs.
+
+## Analysis commands
+
+From this directory, after installing Python dependencies (`numpy`, `pandas`, `matplotlib`) and producing genuine inputs:
+
+```sh
+python3 scripts/storage_budget.py
+python3 scripts/parse_stats.py results/raw --output results/csv/metrics.csv
+python3 scripts/bootstrap.py results/csv/speedups.csv
+python3 scripts/make_figures.py results/csv/metrics.csv
+```
+
+The bootstrap input must contain `prefetcher,split,speedup`; speed-ups must be positive and are resampled by trace. The plotting script expects normalized CSV columns. Verify ChampSim's actual JSON schema before interpreting parsed values. Accuracy and coverage need to use the project metric definitions and authentic counters.
+
+## ChampSim integration
+
+The module source follows the hook contract in the implementation plan. Compile it only after comparing signatures and address helpers with the pinned ChampSim commit. The assumed line size is 64 bytes and must match the generated L1I configuration. Build logs, exact commands, environment/commit hashes, and config diffs belong in `logs/` and `docs/`.
+
+## Research integrity
+
+Record commands in `logs/commands.log`. Never invent numbers, traces, hashes, runtimes, citations, or student hours. Mark unavailable work `BLOCKED` in `docs/blockers.md`. AI assistance must be declared in the student's final report.
