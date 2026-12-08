@@ -16,6 +16,17 @@ This file is committed before any prefetcher result is looked at (plan section
 - Population: all 359 `gtrace_v2` traces in `https://traces.rbera.com/dpc4/manifest.txt`.
 - Candidate pool: `random.seed(20261208)`, `random.sample` of 40 distinct
   traces (`traces/candidates.txt`, `traces/urls_candidates.txt`), no IPC looked at.
+- **12 GiB download budget cut (recorded 8 Dec 2026, before any run, team
+  decision):** the team can only download ~12 GiB of traces. The effective
+  candidate pool is therefore the **6 smallest of the seeded 40** (11.83 GiB
+  total), chosen by manifest size only, no IPC looked at:
+  `charlie_0019`, `charlie_0007`, `charlie_0020`, `yankee_0079`,
+  `delta_0003`, `yankee_0060` (`traces/candidates.txt` now holds these 6;
+  the original 40 remain recoverable by rerunning the seed). The design
+  shrinks to 2 MPKI strata × 3 traces, split 3 train / 3 held-out. This is a
+  pilot-scale limitation: CIs on 3 held-out traces are very wide; results are
+  indicative only, and the 20-trace design remains the target when more disk
+  becomes available.
 - Survey: baseline runs on all 40 candidates; these runs double as the
   baseline results for the selected traces.
 - Selection: sort the 40 by baseline L1I MPKI; 4 quartile strata;

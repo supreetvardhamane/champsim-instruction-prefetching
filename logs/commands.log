@@ -3,3 +3,4 @@
 2026-12-08  Literature DOI/publisher search performed through the web tool; see docs/literature_table.md.
 2026-12-08  B: drew 40 seeded candidates (seed 20261208) -> traces/candidates.txt, urls_candidates.txt
 2026-12-08  B: implemented build recipe, selection, run_all, config-diff and determinism checkers, baseline report
+2026-12-08  B: 12 GiB budget cut - candidates.txt/urls_candidates.txt reduced to the 6 smallest of the seeded 40 (11.83 GiB); select_traces.py adapted to 2x3 pilot design
