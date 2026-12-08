@@ -202,7 +202,7 @@ Handwritten notes (≥ 3 pages on papers/tools + 1 page gap statement, own words
 | Role | Teammate | Engineering ownership (approx. hours) | Heavy compute? |
 | --- | --- | --- | --- |
 | **A — Literature, analysis & docs lead** | Teammate A | Next-line module (≈ 20 lines) + its walkthrough (2 h) · `storage_budget.py` (1.5 h) · `bootstrap.py`, `parse_stats.py`, `make_figures.py` (develop on a tiny **clearly-labelled dummy CSV** kept in `tests/`, never in `results/`) (5 h) · literature table + DOI verification + gap statement (4 h) · README / report assembly / CO-PO-PSO (2 h) | **No** (only a 1 M smoke run) |
-| **B — Build, traces & baseline lead** | Teammate B | ChampSim vcpkg build + pinned commit + `docs/env.md` + a **shared build recipe** (3 h) · manifest, seeded candidate draw, download, `selected.csv`, prereg commit (2.5 h) · `run_all.py` / `run_all.sh` + config-diff checker (3 h) · determinism and **cross-machine** check, baseline report, baseline plot (2.5 h) | **Yes** (builds, survey share, baseline runs) |
+| **B — Build, traces & baseline lead** | Tejesh C | ChampSim vcpkg build + pinned commit + `docs/env.md` + a **shared build recipe** (3 h) · manifest, seeded candidate draw, download, `selected.csv`, prereg commit (2.5 h) · `run_all.py` / `run_all.sh` + config-diff checker (3 h) · determinism and **cross-machine** check, baseline report, baseline plot (2.5 h) | **Yes** (builds, survey share, baseline runs) |
 | **C — Entangling-style (EIP) lead** | Teammate C | `l1i_eip` module + variants + walkthrough (8 h) · sanity check on 2–3 training traces (1 h) · its tuning grid and held-out runs (2 h human) | **Yes** (its grid and held-out runs) |
 | **D — FDIP-style lead** | Teammate D | `l1i_fdip` module + variants + walkthrough (6 h) · `frontend_notes.md` (re-read `ooo_cpu.cc`) (1.5 h) · sanity check (1 h) · its tuning grid and held-out runs (2 h human) | **Yes** (its grid and held-out runs) |
 
@@ -268,11 +268,11 @@ Consensus thread: [https://consensus.app/search/i-am-a-v-semester-cs-undergradua
 
 ---
 
-## Agent progress notes — Teammate B (updated 8 Dec 2026)
+## Agent progress notes — Tejesh C (Teammate B, updated 8 Dec 2026)
 
 ### Completed in the local workspace
 
-- Implemented the full Teammate B ownership (plan section 10, role B) as code and docs only — nothing was downloaded and no simulation was run, per the workspace constraint.
+- Implemented the full Tejesh C (Teammate B) ownership (plan section 10, role B) as code and docs only — nothing was downloaded and no simulation was run, per the workspace constraint.
 - Pinned the ChampSim submodule at commit `6513c5c45212ca677a9f046a51f278a70b0360f0` and wrote the shared build recipe: `docs/build_recipe.md`, `scripts/build.sh` (vcpkg route, baseline `config.sh` + `make`, `--help` smoke step), `docs/env.md` with fill-in fields for the first real build.
 - Trace pipeline: fixed `scripts/draw_candidates.py` (removed a non-preregistered 2.1 GiB pool cut that had left only 6 candidates; seeded draw of 40 over all 359 `gtrace_v2` traces, seed 20261208) → `traces/candidates.txt` + `traces/urls_candidates.txt`; `scripts/download_traces.sh` now accepts a URL-file argument; `scripts/select_traces.py` (MPKI quartile strata, seed 20261209, 5 per stratum, 10/10 train/held-out split → `traces/selected.csv` + `traces/urls_selected.txt`).
 - One-command driver: `scripts/run_all.py` (stages build, build-variant, survey, select, report, tune, freeze [manual by design], heldout, parse, figures) plus `run_all.sh`. Idempotent (skips a run whose output JSON exists, never overwrites raw outputs), parallel via `--jobs`, logs every command to `logs/commands.log`, refuses held-out runs until variants are frozen in `configs/grid.yaml`.

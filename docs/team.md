@@ -6,7 +6,7 @@ submission). Roles declared on the report front page and here:
 | Role | Teammate | Ownership |
 | --- | --- | --- |
 | A | Literature, analysis & docs lead | `l1i_nextline` module + walkthrough · `storage_budget.py` · `bootstrap.py`, `parse_stats.py`, `make_figures.py` (dummy CSV in `tests/`) · literature table, DOI verification, gap statement · README / report assembly / CO-PO-PSO |
-| B | Build, traces & baseline lead | vcpkg build + pinned commit (`docs/env.md`, `docs/build_recipe.md`, `scripts/build.sh`) · manifest, seeded draw, download, `selected.csv`, prereg · `run_all.py` / `run_all.sh`, `gen_variants.py`, config-diff checker, determinism + cross-machine check, baseline report & plot |
+| B | Build, traces & baseline lead — **Tejesh C** | vcpkg build + pinned commit (`docs/env.md`, `docs/build_recipe.md`, `scripts/build.sh`) · manifest, seeded draw, download, `selected.csv`, prereg · `run_all.py` / `run_all.sh`, `gen_variants.py`, config-diff checker, determinism + cross-machine check, baseline report & plot |
 | C | Entangling-style (EIP) lead | `l1i_eip` module + variants + walkthrough · sanity check · EIP tuning grid and held-out runs |
 | D | FDIP-style lead | `l1i_fdip` module + variants + walkthrough · `frontend_notes.md` · sanity check · FDIP tuning grid and held-out runs |
 
