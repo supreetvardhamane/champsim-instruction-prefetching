@@ -71,4 +71,4 @@ added state is included.
 
 ## Prereg commit hash
 
-`PENDING` — filled in by the commit that adds this file.
+`260dd69` (the commit that first added this file, on branch `teammate-b`).
