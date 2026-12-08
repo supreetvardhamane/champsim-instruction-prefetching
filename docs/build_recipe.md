@@ -5,7 +5,7 @@ and config are identical everywhere. A's tasks never require a build.
 
 ```bash
 # once, inside the repo
-git submodule update --init extern/ChampSim
+git submodule update --init --recursive extern/ChampSim
 cd extern/ChampSim
 git checkout 6513c5c45212ca677a9f046a51f278a70b0360f0   # pinned commit
 git rev-parse HEAD                                       # must print the pin above
@@ -15,7 +15,7 @@ vcpkg/bootstrap-vcpkg.sh
 vcpkg/vcpkg install
 
 # baseline build (from extern/ChampSim)
-./config.sh --module-dir ../../modules dpc4/1C.fullBW.baseline.json
+./config.sh --no-compile-all-modules dpc4/1C.fullBW.baseline.json
 make -j$(nproc)
 bin/1C.fullBW.baseline --help     # record real flag names in this file
 ```
@@ -29,7 +29,7 @@ A prefetcher variant is the baseline config plus one overlay; last JSON wins
 (confirm with `./config.sh --help`):
 
 ```bash
-./config.sh --module-dir ../../modules \
+./config.sh --no-compile-all-modules --module-dir ../../modules \
     ../../configs/overlays/<variant>.json dpc4/1C.fullBW.baseline.json
 make -j$(nproc)          # -> bin/<executable_name from the overlay>
 ```

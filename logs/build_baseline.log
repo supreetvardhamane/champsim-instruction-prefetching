@@ -1,1 +1,102 @@
-/usr/bin/env: ‘python3\r’: No such file or directory
+champsim HEAD: 6513c5c45212ca677a9f046a51f278a70b0360f0
+config sha256: 2510684b36693585d3ed4e186219021af9ea6564ad827377258d53403296fb6a  dpc4/1C.fullBW.baseline.json
+Detecting compiler hash for triplet x64-linux...
+Compiler found: /usr/bin/c++
+All requested packages are currently installed.
+Total install time: 923 ns
+The package bzip2 is compatible with built-in CMake targets:
+
+    find_package(BZip2 REQUIRED)
+    target_link_libraries(main PRIVATE BZip2::BZip2)
+
+catch2 provides CMake targets:
+
+  # this is heuristically generated, and may not be correct
+  find_package(Catch2 CONFIG REQUIRED)
+  target_link_libraries(main PRIVATE Catch2::Catch2 Catch2::Catch2WithMain)
+
+catch2 provides pkg-config modules:
+
+  # A modern, C++-native test framework for C++14 and above (links in default main)
+  catch2-with-main
+
+  # A modern, C++-native, test framework for C++14 and above
+  catch2
+
+cli11 provides CMake targets:
+
+  # this is heuristically generated, and may not be correct
+  find_package(CLI11 CONFIG REQUIRED)
+  target_link_libraries(main PRIVATE CLI11::CLI11)
+
+cli11 provides pkg-config modules:
+
+  # C++ command line parser
+  CLI11
+
+The package fmt provides CMake targets:
+
+    find_package(fmt CONFIG REQUIRED)
+    target_link_libraries(main PRIVATE fmt::fmt)
+
+    # Or use the header-only version
+    find_package(fmt CONFIG REQUIRED)
+    target_link_libraries(main PRIVATE fmt::fmt-header-only)
+
+liblzma is compatible with built-in CMake targets:
+
+    find_package(LibLZMA REQUIRED)
+    target_link_libraries(main PRIVATE LibLZMA::LibLZMA)
+
+liblzma provides CMake targets:
+
+    find_package(liblzma CONFIG REQUIRED)
+    target_link_libraries(main PRIVATE liblzma::liblzma)
+
+The package nlohmann-json provides CMake targets:
+
+    find_package(nlohmann_json CONFIG REQUIRED)
+    target_link_libraries(main PRIVATE nlohmann_json::nlohmann_json)
+
+The package nlohmann-json can be configured to not provide implicit conversions via a custom triplet file:
+
+    set(nlohmann-json_IMPLICIT_CONVERSIONS OFF)
+
+For more information, see the docs here:
+
+    https://json.nlohmann.me/api/macros/json_use_implicit_conversions/
+
+The package zlib is compatible with built-in CMake targets:
+
+    find_package(ZLIB REQUIRED)
+    target_link_libraries(main PRIVATE ZLIB::ZLIB)
+
+g++ @global.options @absolute.options -MM -MT .csconfig/a4f4f02ed73d7f9c_main.d -MT .csconfig/a4f4f02ed73d7f9c_main.o -I.csconfig -DCHAMPSIM_BUILD=0xa4f4f02ed73d7f9c -MF .csconfig/a4f4f02ed73d7f9c_main.d src/main.cc
+g++ @global.options @absolute.options -MM -MT .csconfig/generated_environment.d -MT .csconfig/generated_environment.o -I.csconfig -MF .csconfig/generated_environment.d src/generated_environment.cc
+g++ @global.options @absolute.options -MM -MT .csconfig/TEST_main.d -MT .csconfig/TEST_main.o -I.csconfig -DCHAMPSIM_BUILD=0xTEST -MF .csconfig/TEST_main.d src/main.cc
+g++ @global.options @absolute.options -I.csconfig  -c -o .csconfig/generated_environment.o src/generated_environment.cc
+g++ @global.options @absolute.options -I.csconfig -DCHAMPSIM_BUILD=0xa4f4f02ed73d7f9c  -c -o .csconfig/a4f4f02ed73d7f9c_main.o src/main.cc
+g++ -L/home/tanishq53/p07-build/extern/ChampSim/vcpkg_installed/x64-linux/lib -L/home/tanishq53/p07-build/extern/ChampSim/vcpkg_installed/x64-linux/lib/manual-link -o bin/1C.fullBW.baseline .csconfig/address.o .csconfig/bandwidth.o .csconfig/cache.o .csconfig/cache_stats.o .csconfig/champsim.o .csconfig/channel.o .csconfig/chrono.o .csconfig/core_stats.o .csconfig/dram_controller.o .csconfig/dram_stats.o .csconfig/extent.o .csconfig/generated_environment.o .csconfig/json_printer.o .csconfig/a4f4f02ed73d7f9c_main.o .csconfig/modules.o .csconfig/ooo_cpu.o .csconfig/operable.o .csconfig/plain_printer.o .csconfig/ptw.o .csconfig/ptw_builder.o .csconfig/register_allocator.o .csconfig/tracereader.o .csconfig/vmem.o .csconfig/modules/branch/bimodal/bimodal.o .csconfig/modules/branch/gshare/gshare.o .csconfig/modules/branch/hashed_perceptron/hashed_perceptron.o .csconfig/modules/branch/perceptron/perceptron.o .csconfig/modules/btb/basic_btb/basic_btb.o .csconfig/modules/btb/basic_btb/direct_predictor.o .csconfig/modules/btb/basic_btb/indirect_predictor.o .csconfig/modules/btb/basic_btb/return_stack.o .csconfig/modules/prefetcher/berti/berti.o .csconfig/modules/prefetcher/berti/berti_aux.o .csconfig/modules/prefetcher/ip_stride/ip_stride.o .csconfig/modules/prefetcher/ipcp/ipcp.o .csconfig/modules/prefetcher/next_line/next_line.o .csconfig/modules/prefetcher/no/no.o .csconfig/modules/prefetcher/pythia/feature_knowledge.o .csconfig/modules/prefetcher/pythia/learning_engine_base.o .csconfig/modules/prefetcher/pythia/learning_engine_featurewise.o .csconfig/modules/prefetcher/pythia/pythia.o .csconfig/modules/prefetcher/pythia/pythia_aux.o .csconfig/modules/prefetcher/pythia/pythia_helper.o .csconfig/modules/prefetcher/pythia/util/util.o .csconfig/modules/prefetcher/sms/bitmap.o .csconfig/modules/prefetcher/sms/sms.o .csconfig/modules/prefetcher/sms/sms_aux.o .csconfig/modules/prefetcher/spp_dev/spp_dev.o .csconfig/modules/prefetcher/va_ampm_lite/va_ampm_lite.o .csconfig/modules/replacement/drrip/drrip.o .csconfig/modules/replacement/lru/lru.o .csconfig/modules/replacement/random/random.o .csconfig/modules/replacement/ship/ship.o .csconfig/modules/replacement/srrip/srrip.o  -lCLI11 -llzma -lz -lbz2 -lfmt
+--- smoke: --help (records real flag names) ---
+[VMEM] WARNING: physical memory size is smaller than virtual memory size.
+A microarchitecture simulator for research and education
+Usage: bin/1C.fullBW.baseline [OPTIONS] traces
+
+Positionals:
+  traces TEXT:FILE REQUIRED   The paths to the traces
+
+Options:
+  -h,--help                   Print this help message and exit
+  -c,--cloudsuite             Read all traces using the cloudsuite format
+  --hide-heartbeat            Hide the heartbeat output
+  --heartbeat-interval INT    The frequency of printing heartbeat
+  -w,--warmup-instructions INT Excludes: --warmup_instructions
+                              The number of instructions in the warmup phase
+  --warmup_instructions INT Excludes: --warmup-instructions
+                              [deprecated] use --warmup-instructions instead
+  -i,--simulation-instructions INT Excludes: --simulation_instructions
+                              The number of instructions in the detailed phase. If not specified, run to the end of the trace.
+  --simulation_instructions INT Excludes: --simulation-instructions
+                              [deprecated] use --simulation-instructions instead
+  --json TEXT                 The name of the file to receive JSON output. If no name is specified, stdout will be used
+build OK: -rwxr-xr-x 1 tanishq53 tanishq53 27126112 Dec  8 18:34 bin/1C.fullBW.baseline

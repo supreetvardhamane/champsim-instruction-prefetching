@@ -3,3 +3,8 @@
 2026-12-08  Literature DOI/publisher search performed through the web tool; see docs/literature_table.md.
 2026-12-08  B: drew 40 seeded candidates (seed 20261208) -> traces/candidates.txt, urls_candidates.txt
 2026-12-08  B: implemented build recipe, selection, run_all, config-diff and determinism checkers, baseline report
+2026-12-08  C: installed Ubuntu WSL build prerequisites; cloned Linux-native checkout at d92db33244a0f1f54aff366490edc168c55f98c5
+2026-12-08  C: ChampSim vcpkg baseline build at pin 6513c5c45212ca677a9f046a51f278a70b0360f0; baseline and 5 ready variants compiled
+2026-12-08  C: python scripts/run_all.py build-variant --jobs 4 -> all 5 ready variants built; all config-diff checks passed
+2026-12-08  C: baseline and EIP s64 1M warmup + 1M simulation on charlie_0019 -> logs/smoke/*.json, exit 0
+2026-12-09  C: EIP s128 1M warmup + 1M simulation on charlie_0019 -> logs/smoke/eip_s128_charlie_0019.json, exit 0

@@ -4,7 +4,7 @@ This repository is the implementation workspace for comparing next-line, FDIP-st
 
 ## Current status
 
-Teammates A and B's implementation and handoff notes are merged. Teammate C's EIP module, variants, overlays, walkthrough, and source-based storage estimates are implemented locally; they still need build and runtime validation. No traces have been downloaded and no baseline or prefetcher simulations have been run. Consequently there are no experimental findings in this repository. Do not treat `tests/dummy_metrics.csv` as experiment data.
+Teammates A and B's implementation and handoff notes are merged. Teammate C's EIP variants and the next-line variants compile against the pinned ChampSim API. A 1 M warm-up + 1 M simulation smoke run completed for baseline and both EIP variants on `charlie_0019`; this is execution validation only. The six-trace pilot is preregistered, but only the first trace is downloaded. No full-window study runs or experimental findings are available. Do not treat `tests/dummy_metrics.csv` as experiment data.
 
 ## Layout
 

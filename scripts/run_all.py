@@ -175,9 +175,11 @@ def stage_build_variant(args):
         # Put the overlay first so the baseline is parsed first and the
         # overlay wins, as required by the plan.
         config_inputs = [str(overlay), str(CS / "dpc4/1C.fullBW.baseline.json")]
-        cmd = f"./config.sh --module-dir {REPO / 'modules'} " + " ".join(config_inputs)
+        cmd = (f"./config.sh --no-compile-all-modules --module-dir "
+               f"{REPO / 'modules'} " + " ".join(config_inputs))
         log(cmd, cwd=str(CS))
-        rc = subprocess.run(["./config.sh", "--module-dir", str(REPO / "modules")]
+        rc = subprocess.run(["./config.sh", "--no-compile-all-modules",
+                             "--module-dir", str(REPO / "modules")]
                             + config_inputs, cwd=str(CS)).returncode
         if rc:
             raise SystemExit(f"config.sh failed for {v['name']}")

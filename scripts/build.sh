@@ -8,9 +8,7 @@ REPO_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 CS="$REPO_ROOT/extern/ChampSim"
 PIN="6513c5c45212ca677a9f046a51f278a70b0360f0"
 
-if [ ! -d "$CS/.git" ] && [ ! -f "$CS/.git" ]; then
-    git -C "$REPO_ROOT" submodule update --init extern/ChampSim
-fi
+git -C "$REPO_ROOT" submodule update --init --recursive extern/ChampSim
 
 cd "$CS"
 current="$(git rev-parse HEAD)"
@@ -26,7 +24,7 @@ if [ ! -x vcpkg/vcpkg ]; then
 fi
 vcpkg/vcpkg install
 
-./config.sh --module-dir "$REPO_ROOT/modules" dpc4/1C.fullBW.baseline.json
+./config.sh --no-compile-all-modules dpc4/1C.fullBW.baseline.json
 make -j"$(nproc)"
 
 echo "--- smoke: --help (records real flag names) ---"
