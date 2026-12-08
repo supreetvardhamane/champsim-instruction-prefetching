@@ -14,14 +14,19 @@ This file is committed before any prefetcher result is looked at (plan section
 ## Trace selection (fixed before any prefetcher result)
 
 - Population: all 359 `gtrace_v2` traces in `https://traces.rbera.com/dpc4/manifest.txt`.
-- Candidate pool: `random.seed(20261208)`, `random.sample` of 40 distinct
-  traces (`traces/candidates.txt`, `traces/urls_candidates.txt`), no IPC looked at.
-- Survey: baseline runs on all 40 candidates; these runs double as the
-  baseline results for the selected traces.
-- Selection: sort the 40 by baseline L1I MPKI; 4 quartile strata;
-  `random.seed(20261209)` pick 5 per stratum = 20 traces; within each stratum
-  split ~half train / half held-out (10/10 overall) → `traces/selected.csv`.
-  Selection never uses prefetcher results.
+- Original seeded pool: `random.seed(20261208)`, 40 distinct traces; no IPC
+  was used to form that pool. The 12 GiB storage budget requires the pilot
+  subset below. This is a documented deviation from the 20-trace full study.
+- Pilot subset: the six smallest files among the seeded 40, chosen by manifest
+  file size without looking at IPC: `charlie_0019`, `charlie_0007`,
+  `charlie_0020`, `yankee_0079`, `delta_0003`, `yankee_0060`. Total manifest
+  size: 12,694,591,330 bytes (11.82 GiB; about 11.83 GiB when rounded).
+  Survey all six with the baseline.
+- Pilot selection: sort the six by baseline L1I MPKI and divide into three
+  contiguous strata of two. With `random.seed(20261209)`, assign one trace in
+  each stratum to training and one to held-out (3/3 overall). Selection uses
+  baseline numbers only. This small pilot cannot support the planned 20-trace
+  quartile analysis or a broad generalization claim.
 
 ## Study window
 
@@ -43,7 +48,7 @@ This file is committed before any prefetcher result is looked at (plan section
 
 - next-line: degree d ∈ {1, 2, 4} (variants `l1i_nextline_d{1,2,4}`).
 - FDIP-style: lookahead L ∈ {2, 4} × queue depth ∈ {16, 32} (≤ 4 variants).
-- EIP-style: table 64 vs 128 sets × 4 ways × 1–2 confidence settings.
+- EIP-style: table 64 vs 128 sets × 4 ways × confidence threshold 2.
 - Cut ladder (if machine time runs short, in this order, recorded here first):
   1. drop the grid to ≤ 5 variants total;
   2. reduce to 16 traces (4/stratum, 8/8);

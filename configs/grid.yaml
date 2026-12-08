@@ -65,14 +65,14 @@ variants:
     executable: 1C.fullBW.l1i_eip_s64_c2
     family: eip
     overlay: configs/overlays/l1i_eip_s64_c2.json
-    status: pending
-    owner: teammate-c
+    param: L1I_EIP_TABLE_SETS=64
+    status: ready
     frozen: false
 
   - name: l1i_eip_s128_c2
     executable: 1C.fullBW.l1i_eip_s128_c2
     family: eip
     overlay: configs/overlays/l1i_eip_s128_c2.json
-    status: pending
-    owner: teammate-c
+    param: L1I_EIP_TABLE_SETS=128
+    status: ready
     frozen: false

@@ -4,11 +4,12 @@ This repository is the implementation workspace for comparing next-line, FDIP-st
 
 ## Current status
 
-Teammate A's next-line module skeleton, analysis utilities, and documentation are being prepared. No pinned ChampSim checkout, traces, baseline run outputs, prefetcher results, or plots are present yet. Consequently there are no experimental findings in this repository. Do not treat `tests/dummy_metrics.csv` as experiment data.
+Teammates A and B's implementation and handoff notes are merged. Teammate C's EIP module, variants, overlays, walkthrough, and source-based storage estimates are implemented locally; they still need build and runtime validation. No traces have been downloaded and no baseline or prefetcher simulations have been run. Consequently there are no experimental findings in this repository. Do not treat `tests/dummy_metrics.csv` as experiment data.
 
 ## Layout
 
 - `modules/prefetcher/l1i_nextline/`: next-line module source.
+- `modules/prefetcher/l1i_eip/`: entangling-style module source; two generated variants are under `modules/prefetcher/l1i_eip_s*/`.
 - `scripts/`: storage accounting, raw-stat normalization, bootstrap summary, and plot generation.
 - `tests/dummy_metrics.csv`: synthetic data for checking expected CSV shape only; never copy it into `results/`.
 - `docs/`: walkthrough, literature verification notes, cautious gap statement, and report assembly guidance.

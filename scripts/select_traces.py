@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
-"""Phase 2 step 4: stratify the survey results and select the final 20 traces.
+"""Select the preregistered trace set from baseline survey results.
 
 Inputs : results/csv/survey.csv  (trace,l1i_mpki columns; from parse_stats.py
          over results/raw/baseline), traces/candidates.txt
-Rule   : sort by L1I MPKI, 4 quartile strata, random.seed(20261209),
-         5 traces per stratum, ~half train / half held-out per stratum
-         (10/10 overall). Selection uses only baseline numbers.
+Rule   : full study: 4 MPKI quartiles, 5 per stratum (20 total).
+         Six-trace storage pilot: sort by baseline MPKI into 3 strata of 2;
+         retain both traces per stratum and seed one train/one held-out.
+         Selection and split use baseline numbers only.
 Outputs: traces/selected.csv (name,path,mpki,stratum,split) and
-         traces/urls_selected.txt (download URLs for the 20).
+         traces/urls_selected.txt.
 
 Usage: python3 scripts/select_traces.py [--survey results/csv/survey.csv]
 """
@@ -33,7 +34,15 @@ def main():
     with args.survey.open(newline="") as f:
         rows = [r for r in csv.DictReader(f)
                 if r.get("prefetcher", "baseline").lower() == "baseline"]
-    if len(rows) < STRATA * PER_STRATUM:
+    if len(rows) < 6:
+        raise SystemExit(f"survey has {len(rows)} baseline rows; need at least 6")
+    if len(rows) >= STRATA * PER_STRATUM:
+        strata_count, per_stratum = STRATA, PER_STRATUM
+    elif len(rows) == 6:
+        strata_count, per_stratum = 3, 2
+    else:
+        raise SystemExit("pilot mode requires exactly 6 rows; full mode requires at least 20")
+    if len(rows) < strata_count * per_stratum:
         raise SystemExit(f"survey has {len(rows)} baseline rows; need {STRATA*PER_STRATUM}")
     candidates = set(args.candidates.read_text().split())
     # parse_stats names a trace by its results directory; we standardize on
@@ -52,14 +61,14 @@ def main():
 
     # contiguous quartile strata of the MPKI-sorted list (low -> high)
     n = len(rows)
-    bounds = [round(i * n / STRATA) for i in range(STRATA + 1)]
-    strata = [rows[bounds[i]:bounds[i + 1]] for i in range(STRATA)]
+    bounds = [round(i * n / strata_count) for i in range(strata_count + 1)]
+    strata = [rows[bounds[i]:bounds[i + 1]] for i in range(strata_count)]
     rng = random.Random(SEED)
     picked = []
     for si, stratum in enumerate(strata, 1):
-        chosen = rng.sample(stratum, PER_STRATUM)
-        # 5 per stratum: alternate 3/2 train counts so the overall split is 10/10
-        n_train = 3 if si % 2 == 1 else 2
+        chosen = rng.sample(stratum, per_stratum)
+        # Full mode alternates 3/2 train; pilot mode uses one train per stratum.
+        n_train = (3 if si % 2 == 1 else 2) if strata_count == 4 else 1
         train = {r["trace"] for r in rng.sample(chosen, n_train)}
         for r in chosen:
             r = dict(r, stratum=si, path=path_of[r["trace"]],

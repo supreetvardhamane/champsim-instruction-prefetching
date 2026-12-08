@@ -30,9 +30,12 @@ A prefetcher variant is the baseline config plus one overlay; last JSON wins
 
 ```bash
 ./config.sh --module-dir ../../modules \
-    dpc4/1C.fullBW.baseline.json ../../configs/overlays/<variant>.json
+    ../../configs/overlays/<variant>.json dpc4/1C.fullBW.baseline.json
 make -j$(nproc)          # -> bin/<executable_name from the overlay>
 ```
+
+`config.sh` reverses its positional JSON arguments internally, so pass the
+overlay before the baseline for the overlay values to take effect.
 
 `scripts/run_all.py build-variant` automates this. The config diff against the
 baseline must show only `executable_name` and `L1I.prefetcher` changed

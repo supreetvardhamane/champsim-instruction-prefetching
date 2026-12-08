@@ -22,13 +22,26 @@ def flatten(obj, prefix=()):
     return out
 
 
+def deep_merge(base, overlay):
+    """Apply a sparse ChampSim overlay recursively to baseline JSON."""
+    result = dict(base)
+    for key, value in overlay.items():
+        if isinstance(value, dict) and isinstance(result.get(key), dict):
+            result[key] = deep_merge(result[key], value)
+        else:
+            result[key] = value
+    return result
+
+
 def main():
     if len(sys.argv) != 3:
         raise SystemExit(__doc__)
     with open(sys.argv[1]) as f:
-        base = flatten(json.load(f))
+        base_config = json.load(f)
+    base = flatten(base_config)
     with open(sys.argv[2]) as f:
-        var = flatten(json.load(f))
+        overlay = json.load(f)
+    var = flatten(deep_merge(base_config, overlay))
 
     bad = []
     for key in sorted(set(base) | set(var)):

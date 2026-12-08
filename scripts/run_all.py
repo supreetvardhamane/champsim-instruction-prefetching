@@ -7,7 +7,7 @@ Design rules (plan section 4, phases 1-6):
     outputs are never overwritten;
   * parallel: --jobs concurrent simulations (default: all cores minus one);
   * every command is appended to logs/commands.log;
-  * pending variants (fdip/eip until C and D land them) are skipped with a
+  * pending variants (FDIP until D lands it) are skipped with a
     notice, never silently.
 
 Stages:
@@ -171,11 +171,14 @@ def stage_build_variant(args):
                 if v["status"] == "ready"]
     for v in variants:
         overlay = REPO / v["overlay"]
-        merged = [str(CS / "dpc4/1C.fullBW.baseline.json"), str(overlay)]
-        cmd = f"./config.sh --module-dir {REPO / 'modules'} " + " ".join(merged)
+        # config.sh reverses its positional JSON arguments before parsing.
+        # Put the overlay first so the baseline is parsed first and the
+        # overlay wins, as required by the plan.
+        config_inputs = [str(overlay), str(CS / "dpc4/1C.fullBW.baseline.json")]
+        cmd = f"./config.sh --module-dir {REPO / 'modules'} " + " ".join(config_inputs)
         log(cmd, cwd=str(CS))
         rc = subprocess.run(["./config.sh", "--module-dir", str(REPO / "modules")]
-                            + merged, cwd=str(CS)).returncode
+                            + config_inputs, cwd=str(CS)).returncode
         if rc:
             raise SystemExit(f"config.sh failed for {v['name']}")
         rc = subprocess.run(["make", "-j", str(args.jobs)], cwd=str(CS)).returncode
@@ -183,7 +186,8 @@ def stage_build_variant(args):
             raise SystemExit(f"make failed for {v['name']}")
         diff = subprocess.run(
             [sys.executable, str(REPO / "scripts/check_config_diff.py")]
-            + merged, cwd=str(REPO)).returncode
+            + [str(CS / "dpc4/1C.fullBW.baseline.json"), str(overlay)],
+            cwd=str(REPO)).returncode
         if diff:
             raise SystemExit(f"config diff check failed for {v['name']}")
         print(f"built {v['executable']} (config diff OK)")
