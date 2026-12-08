@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+build/
+bin/
+*.o
+*.so
+*.out
+
+# Keep genuine committed results; never add downloaded trace payloads.
+traces/**/*.trace
+traces/**/*.gz
