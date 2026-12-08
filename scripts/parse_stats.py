@@ -26,6 +26,42 @@ def first_stat(data, names):
 
 def parse_file(path):
     data = json.loads(path.read_text())
+    # ChampSim's JSON schema at the pinned revision is a one-element list
+    # containing a Simulation object, with ROI counters under `roi`.
+    # Read L1I demand misses and prefetch counts from that exact cache so we do
+    # not accidentally pick the LLC's prefetch counters during recursive search.
+    simulation = data[0] if isinstance(data, list) else data
+    roi = simulation.get("roi", simulation.get("sim", simulation))
+    cores = roi.get("cores")
+    l1i = roi.get("cpu0_L1I")
+    if cores and l1i:
+        core = cores[0]
+
+        def counter(value):
+            if isinstance(value, list):
+                return float(sum(value))
+            if isinstance(value, (int, float)):
+                return float(value)
+            return None
+
+        instructions = counter(core.get("instructions"))
+        cycles = counter(core.get("cycles"))
+        load = l1i.get("LOAD", {})
+        l1i_misses = counter(load.get("miss"))
+        issued = counter(l1i.get("prefetch issued"))
+        useful = counter(l1i.get("useful prefetch"))
+        if None in (instructions, cycles, l1i_misses):
+            raise KeyError(f"missing core or L1I counters in {path}")
+        issued = issued or 0.0
+        useful = useful or 0.0
+        return {"instructions": instructions, "cycles": cycles,
+                "ipc": instructions / cycles,
+                "l1i_misses": l1i_misses,
+                "l1i_mpki": 1000 * l1i_misses / instructions,
+                "pf_issued": issued, "pf_useful": useful,
+                "accuracy": useful / issued if issued else 0.0}
+
+    # Retain compatibility with older or alternate ChampSim JSON schemas.
     instructions = first_stat(data, ("instructions", "instructions_retired", "retired_instructions"))
     cycles = first_stat(data, ("cycles", "cpu_cycles"))
     l1i_misses = first_stat(data, ("L1I_misses", "l1i_misses", "L1I_TOTAL_MISS"))

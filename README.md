@@ -4,7 +4,7 @@ This repository is the implementation workspace for comparing next-line, FDIP-st
 
 ## Current status
 
-Teammates A and B's implementation and handoff notes are merged. Teammate C's EIP variants and the next-line variants compile against the pinned ChampSim API. A 1 M warm-up + 1 M simulation smoke run completed for baseline and both EIP variants on `charlie_0019`; this is execution validation only. The six-trace pilot is preregistered, but only the first trace is downloaded. No full-window study runs or experimental findings are available. Do not treat `tests/dummy_metrics.csv` as experiment data.
+Teammates A and B's implementation and handoff notes are merged. Teammate C's EIP and next-line variants compile against the pinned ChampSim API. A generated CPU cache-binding bug routed L1I callbacks to the ITLB; `scripts/fix_cpu_cache_bindings.py` corrects the generated binding after configuration. Corrected 1 M warm-up + 1 M smoke runs on `charlie_0019` now show nonzero prefetches and differing metrics across the baseline and five ready variants; EIP activation checks also passed on all three selected training traces. All six pilot traces pass manifest-size and gzip integrity checks, and all completed the 10 M + 50 M baseline survey. The six-trace baseline varies from IPC 0.425 to 1.096 and L1I MPKI 4.14 to 15.36. The full training grid is running; full-window comparisons and conclusions remain pending. Do not treat `tests/dummy_metrics.csv` as experiment data.
 
 ## Layout
 

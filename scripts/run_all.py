@@ -30,6 +30,7 @@ Usage: python3 scripts/run_all.py <stage> [--jobs N] [--traces-dir DIR]
 """
 import argparse
 import concurrent.futures
+import json
 import os
 import shlex
 import subprocess
@@ -78,6 +79,17 @@ def log(command, cwd=None):
                 + (f"  [cwd: {cwd}]" if cwd else "") + "\n")
 
 
+def deep_merge(base, overlay):
+    """Recursively apply a sparse variant overlay to the baseline config."""
+    result = dict(base)
+    for key, value in overlay.items():
+        if isinstance(value, dict) and isinstance(result.get(key), dict):
+            result[key] = deep_merge(result[key], value)
+        else:
+            result[key] = value
+    return result
+
+
 def trace_path(name):
     p = TRACES_DIR / name
     if not p.exists():
@@ -105,22 +117,26 @@ def candidates():
 
 def one_run(exe, variant_dir_name, trace_name, exe_dir):
     """Run one simulation inside its final results directory; skip if done."""
-    stem = trace_name
+    # Trace manifests store relative paths, but result folders and parser
+    # metadata use only the unique trace basename.
+    stem = Path(trace_name).name
     if stem.endswith(".champsim.gz"):
         stem = stem[: -len(".champsim.gz")]
     outdir = RESULTS / variant_dir_name / stem
     outdir.mkdir(parents=True, exist_ok=True)
-    if any(outdir.glob("*.json")):          # idempotence: never re-run/overwrite
+    json_out = outdir / f"{variant_dir_name}__{stem}.json"
+    if json_out.exists():                    # idempotence: never re-run/overwrite
         return f"SKIP {variant_dir_name}/{trace_name}"
     cmd = [str(exe_dir / "bin" / exe),
-           "--warmup_instructions", str(WARMUP),
-           "--simulation_instructions", str(SIM),
+           "--warmup-instructions", str(WARMUP),
+           "--simulation-instructions", str(SIM),
+           "--json", str(json_out),
            str(trace_path(trace_name))]
     log(" ".join(map(str, cmd)), cwd=str(outdir))
     proc = subprocess.run(cmd, cwd=str(outdir), capture_output=True, text=True)
     (outdir / "stdout.txt").write_text(proc.stdout, encoding="utf-8")
     (outdir / "stderr.txt").write_text(proc.stderr, encoding="utf-8")
-    if proc.returncode != 0 or not any(outdir.glob("*.json")):
+    if proc.returncode != 0 or not json_out.exists():
         return (f"FAIL {variant_dir_name}/{trace_name} "
                 f"(rc={proc.returncode}); see {outdir/'stderr.txt'}")
     return f"OK   {variant_dir_name}/{trace_name}"
@@ -171,18 +187,47 @@ def stage_build_variant(args):
                 if v["status"] == "ready"]
     for v in variants:
         overlay = REPO / v["overlay"]
-        # config.sh reverses its positional JSON arguments before parsing.
-        # Put the overlay first so the baseline is parsed first and the
-        # overlay wins, as required by the plan.
-        config_inputs = [str(overlay), str(CS / "dpc4/1C.fullBW.baseline.json")]
+        # ChampSim's module merge and executable-name precedence run in
+        # opposite directions after config.sh reverses its input list. Build
+        # one fully merged JSON so the named variant and its L1I module are
+        # both guaranteed to be selected.
+        baseline_path = CS / "dpc4/1C.fullBW.baseline.json"
+        merged_path = REPO / "build" / "configs" / f"{v['name']}.json"
+        merged_path.parent.mkdir(parents=True, exist_ok=True)
+        merged = deep_merge(json.loads(baseline_path.read_text(encoding="utf-8")),
+                            json.loads(overlay.read_text(encoding="utf-8")))
+        merged_path.write_text(json.dumps(merged, indent=2) + "\n", encoding="utf-8")
         cmd = (f"./config.sh --no-compile-all-modules --module-dir "
-               f"{REPO / 'modules'} " + " ".join(config_inputs))
+               f"{REPO / 'modules'} {merged_path}")
         log(cmd, cwd=str(CS))
         rc = subprocess.run(["./config.sh", "--no-compile-all-modules",
-                             "--module-dir", str(REPO / "modules")]
-                            + config_inputs, cwd=str(CS)).returncode
+                             "--module-dir", str(REPO / "modules"),
+                             str(merged_path)], cwd=str(CS)).returncode
         if rc:
             raise SystemExit(f"config.sh failed for {v['name']}")
+        binding_fix = [sys.executable,
+                       str(REPO / "scripts/fix_cpu_cache_bindings.py"),
+                       str(CS / ".csconfig" / "core_inst.cc.inc")]
+        log(" ".join(binding_fix))
+        subprocess.run(binding_fix, cwd=str(REPO), check=True)
+        generated = CS / ".csconfig" / "core_inst.cc.inc"
+        generated_text = generated.read_text(encoding="utf-8")
+        l1i_start = generated_text.find('.name("cpu0_L1I")')
+        l2_start = generated_text.find('.name("cpu0_L2C")', l1i_start + 1)
+        l1i_block = generated_text[l1i_start:l2_start] if l1i_start >= 0 and l2_start > l1i_start else ""
+        expected_module = json.loads(overlay.read_text(encoding="utf-8"))["L1I"]["prefetcher"]
+        if f".prefetcher<class {expected_module}>()" not in l1i_block:
+            raise SystemExit(
+                f"generated L1I config for {v['name']} does not use {expected_module}; "
+                f"inspect {generated}")
+        # This pinned ChampSim Makefile does not emit header dependencies for
+        # external module objects. Remove only this variant's ignored object
+        # files so changes to a shared module header cannot leave a stale .o.
+        module_objects = (CS / ".csconfig" / "modules" / "externUPdir_UPdir" /
+                          "modules" / "prefetcher" / v["name"])
+        if module_objects.exists():
+            for obj in module_objects.glob("*.o"):
+                obj.unlink()
         rc = subprocess.run(["make", "-j", str(args.jobs)], cwd=str(CS)).returncode
         if rc:
             raise SystemExit(f"make failed for {v['name']}")
@@ -215,7 +260,7 @@ def stage_report(_):
 
 
 def stage_tune(args):
-    traces = [r["name"] for r in selected("train")]
+    traces = [r["path"] for r in selected("train")]
     variants = ready(parse_grid(REPO / "configs/grid.yaml"))
     pairs = [(v["executable"], v["name"], t)
              for v in variants for t in traces]
@@ -234,7 +279,7 @@ def stage_heldout(args):
     variants = ready(parse_grid(REPO / "configs/grid.yaml"), want_frozen=True)
     if not variants:
         raise SystemExit("no frozen variants in configs/grid.yaml — freeze first")
-    traces = [r["name"] for r in selected("heldout")]
+    traces = [r["path"] for r in selected("heldout")]
     pairs = [(v["executable"], v["name"], t) for v in variants for t in traces]
     print(f"held-out: {len(variants)} frozen x {len(traces)} traces")
     run_many(args.jobs, pairs, CS)

@@ -1,0 +1,6 @@
+https://traces.rbera.com/dpc4/gtrace_v2/charlie/charlie_0020.champsim.gz
+https://traces.rbera.com/dpc4/gtrace_v2/delta/delta_0003.champsim.gz
+https://traces.rbera.com/dpc4/gtrace_v2/charlie/charlie_0019.champsim.gz
+https://traces.rbera.com/dpc4/gtrace_v2/charlie/charlie_0007.champsim.gz
+https://traces.rbera.com/dpc4/gtrace_v2/yankee/yankee_0079.champsim.gz
+https://traces.rbera.com/dpc4/gtrace_v2/yankee/yankee_0060.champsim.gz

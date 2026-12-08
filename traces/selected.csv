@@ -1,0 +1,7 @@
+name,path,mpki,stratum,split
+charlie_0020,gtrace_v2/charlie/charlie_0020.champsim.gz,4.1411,1,train
+delta_0003,gtrace_v2/delta/delta_0003.champsim.gz,4.7158,1,heldout
+charlie_0019,gtrace_v2/charlie/charlie_0019.champsim.gz,5.6847,2,heldout
+charlie_0007,gtrace_v2/charlie/charlie_0007.champsim.gz,6.2885,2,train
+yankee_0079,gtrace_v2/yankee/yankee_0079.champsim.gz,13.2155,3,train
+yankee_0060,gtrace_v2/yankee/yankee_0060.champsim.gz,15.3571,3,heldout

@@ -15,6 +15,7 @@ import csv
 import hashlib
 from datetime import date
 from pathlib import Path
+from statistics import median
 
 try:
     import matplotlib
@@ -29,6 +30,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--survey", type=Path, default=Path("results/csv/survey.csv"))
     p.add_argument("--selected", type=Path, default=Path("traces/selected.csv"))
+    p.add_argument("--candidates", type=Path, default=Path("traces/candidates.txt"))
     p.add_argument("--config", type=Path,
                    default=Path("extern/ChampSim/dpc4/1C.fullBW.baseline.json"))
     p.add_argument("--report", type=Path, default=Path("docs/baseline_report.md"))
@@ -78,6 +80,9 @@ def main():
                 if args.config.exists() else "BLOCKED: config not checked out")
     mpki = [float(r["l1i_mpki"]) for r in survey]
     ipc = [float(r["ipc"]) for r in survey]
+    candidate_count = sum(
+        1 for line in args.candidates.read_text(encoding="utf-8").splitlines()
+        if line.strip()) if args.candidates.exists() else len(survey)
     lines = [
         "# Baseline report (Phase 3)",
         "",
@@ -88,23 +93,23 @@ def main():
         "- Binary: `bin/1C.fullBW.baseline` (ChampSim pinned commit in `docs/env.md`).",
         f"- Config: `dpc4/1C.fullBW.baseline.json`, sha256 `{cfg_hash}`.",
         "- Window: 10,000,000 warm-up + 50,000,000 simulation instructions.",
-        "- Command: `bin/1C.fullBW.baseline --warmup_instructions 10000000"
-        " --simulation_instructions 50000000 <trace>` (flag names to confirm with `--help`).",
+        "- Command: `bin/1C.fullBW.baseline --warmup-instructions 10000000"
+        " --simulation-instructions 50000000 <trace>`.",
         "- Outputs: `results/raw/baseline/<trace>/`.",
         "",
         "## Survey / baseline results",
         "",
-        f"- Traces run: {len(survey)} (of the 40 candidates).",
-        f"- L1I MPKI: min {min(mpki):.2f}, median {sorted(mpki)[len(mpki)//2]:.2f},"
+        f"- Traces run: {len(survey)} (of the {candidate_count} pilot candidates).",
+        f"- L1I MPKI: min {min(mpki):.2f}, median {median(mpki):.2f},"
         f" max {max(mpki):.2f}.",
-        f"- IPC: min {min(ipc):.3f}, median {sorted(ipc)[len(ipc)//2]:.3f},"
+        f"- IPC: min {min(ipc):.3f}, median {median(ipc):.3f},"
         f" max {max(ipc):.3f}.",
         f"- Figure: {figure_note}.",
         "",
         "## Determinism",
         "",
         "- Single machine: run one trace twice, `scripts/check_determinism.py`"
-        " on the two output dirs. Status: PENDING (blocked on first run).",
+        " on two output dirs. Status: PENDING.",
         "- Cross-machine (two laptops, same toolchain): same check before mixing"
         " results. Status: PENDING.",
         "",

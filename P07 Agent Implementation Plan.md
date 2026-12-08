@@ -303,16 +303,21 @@ Consensus thread: [https://consensus.app/search/i-am-a-v-semester-cs-undergradua
 - Added `modules/prefetcher/l1i_eip/l1i_eip.cc`: bounded access history and pending-miss tables, cycle-tick latency estimate, set-associative source→destination links, two destinations per source, and confidence-gated prefetching. It uses only past observed accesses and has no trace/oracle lookahead.
 - Added the 64-set and 128-set confidence-2 variants to `configs/grid.yaml`; generated their module directories with `scripts/gen_variants.py`; added matching overlay JSON files.
 - Added `docs/walkthrough_l1i_eip.md` documenting the code path, simplifications, assumptions, and required API checks.
-- Extended `scripts/storage_budget.py` and `docs/storage_budget.md` with logical field-width estimates for both EIP variants: 8,042 bytes and 14,794 bytes, each under the declared 32 KiB cap. These estimates exclude compiler padding and shared runtime state.
+- Added `scripts/fix_cpu_cache_bindings.py`: at the pinned ChampSim revision, generated cache construction reverses the DPC-4 list, but the generated CPU `l1i` pointer used the pre-reversal index and landed on the ITLB. The helper computes the reversed cache indices and repairs the generated L1I/L1D bandwidth bindings after `config.sh`; both baseline and variant build paths now call it.
+- Extended `scripts/storage_budget.py` and `docs/storage_budget.md` with logical field-width estimates for both EIP variants: 6,752 bytes and 13,504 bytes, each under the declared 32 KiB cap. These estimates exclude compiler padding and shared runtime state.
 
 ### Not yet tested or complete
 
-- **Completed (C):** baseline and both EIP variants compiled in Ubuntu 24.04 WSL against the pinned ChampSim revision. The shared build-variant stage compiled all five ready next-line/EIP variants and passed config-diff checks.
-- **Completed (C smoke):** baseline and EIP s64/s128 ran 1 M warm-up + 1 M simulation instructions on `charlie_0019`; JSON outputs are in `logs/smoke/`. Each had 2,159 L1I demand misses and zero L1I prefetches in this short window. This validates execution only, not performance.
-- **PENDING (C, trace work):** the six-file pilot totals 11.82 GiB. `charlie_0019` is downloaded and size-verified; the other five are deferred at the user's request. The download script now honors its URL-file argument.
+- **Completed (C):** baseline and all five ready next-line/EIP variants compiled in Ubuntu 24.04 WSL against the pinned ChampSim revision; each variant passed config-diff checks. Builds now repair the generated CPU L1I pointer before compiling.
+- **Completed (C activation smoke):** baseline and all five variants ran 1 M warm-up + 1 M simulation instructions on `charlie_0019`; corrected smoke JSON and stdout are in `logs/smoke/*bindingfix2*`. IPCs now differ: baseline 1.6995, EIP s64 1.7002, EIP s128 1.7019, next-line d1 1.7616, d2 1.7391, d4 1.7417. EIP issued 58,628 and 61,643 prefetches; next-line branch/request counters are nonzero. These are activation checks only, not performance conclusions.
+- **Completed (C, download and integrity):** all six pilot traces (about 11.82 GiB) match their exact manifest sizes, and `gzip -t` passed on all six.
+- **Completed (C, baseline survey):** all six pilot traces completed the preregistered 10 M warm-up + 50 M simulation baseline window. Parsed outputs are in `results/raw/baseline/` and `results/csv/survey.csv`; `traces/selected.csv` now has three training and three held-out traces. Across workloads, baseline IPC ranges from 0.425 to 1.096 and L1I MPKI from 4.14 to 15.36, so trace-level results are clearly distinct.
+- **Completed (C, EIP sanity):** both EIP variants ran 1 M warm-up + 1 M simulation instructions on all three selected training traces (`charlie_0020`, `charlie_0007`, `yankee_0079`); each recorded nonzero branch events and prefetch requests. JSON and stdout are in `logs/smoke/*sanity*`.
+- **IN PROGRESS (C, tuning):** the preregistered 10 M warm-up + 50 M simulation grid is running for all five ready variants across the three training traces (15 runs, two jobs at a time). The runner now passes each selected trace's full manifest-relative path and writes parser-compatible JSON outputs.
+- **PENDING (C):** analyze training-set speedups, freeze one next-line and one EIP variant, commit the freeze, then run the selected held-out tests. Teammate D's FDIP work is still pending and untouched.
 - **PENDING (C):** run the EIP sanity check on 2–3 training traces, then the preregistered grid on all training traces; freeze one variant and run held-out traces after the freeze commit.
 - **PENDING (team):** Teammate C's share of the baseline survey and all other trace-dependent work remains for the later testing phase.
-- No performance results or claims are recorded. The storage figures are source-based logical estimates, not measured binary footprints.
+- No full-window prefetcher performance results or claims are recorded yet. The smoke values above are one-trace activation checks; the six-trace values are baseline-only. The storage figures are source-based logical estimates, not measured binary footprints. Teammate D's FDIP work remains untouched and pending.
 
 ### GitHub handoff status
 

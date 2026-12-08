@@ -1,0 +1,7 @@
+instructions,cycles,ipc,l1i_misses,l1i_mpki,pf_issued,pf_useful,accuracy,trace,prefetcher,source,split,speedup,baseline_l1i_mpki,coverage
+50000002.0,50292456.0,0.9941849330245475,314424.0,6.28847974846081,0.0,0.0,0.0,charlie_0007,baseline,results\raw\baseline\charlie_0007\baseline__charlie_0007.json,,1.0,6.28847974846081,0.0
+50000003.0,52803800.0,0.946901605566266,284234.0,5.684679658919221,0.0,0.0,0.0,charlie_0019,baseline,results\raw\baseline\charlie_0019\baseline__charlie_0019.json,,1.0,5.684679658919221,0.0
+50000000.0,45637003.0,1.0956021805375782,207055.0,4.1411,0.0,0.0,0.0,charlie_0020,baseline,results\raw\baseline\charlie_0020\baseline__charlie_0020.json,,1.0,4.1411,0.0
+50000000.0,73363727.0,0.6815357131460892,235792.0,4.71584,0.0,0.0,0.0,delta_0003,baseline,results\raw\baseline\delta_0003\baseline__delta_0003.json,,1.0,4.71584,0.0
+50000000.0,117533562.0,0.4254104032004067,767853.0,15.35706,0.0,0.0,0.0,yankee_0060,baseline,results\raw\baseline\yankee_0060\baseline__yankee_0060.json,,1.0,15.35706,0.0
+50000000.0,96072685.0,0.5204392903144114,660776.0,13.21552,0.0,0.0,0.0,yankee_0079,baseline,results\raw\baseline\yankee_0079\baseline__yankee_0079.json,,1.0,13.21552,0.0

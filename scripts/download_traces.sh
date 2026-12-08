@@ -6,10 +6,15 @@
 #   url-file defaults to traces/urls_candidates.txt (the 40-trace survey pool).
 set -u
 DEST="${1:-${TRACES_DIR:-$HOME/traces/dpc4}}"
+CALLER_DIR="$PWD"
 REPO_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 URLS="${2:-$REPO_ROOT/traces/urls_candidates.txt}"
 BASE="https://traces.rbera.com/dpc4/"
 MANIFEST="${MANIFEST:-$REPO_ROOT/traces/manifest.txt}"
+
+case "$DEST" in /*) ;; *) DEST="$CALLER_DIR/$DEST" ;; esac
+case "$URLS" in /*) ;; *) URLS="$CALLER_DIR/$URLS" ;; esac
+case "$MANIFEST" in /*) ;; *) MANIFEST="$CALLER_DIR/$MANIFEST" ;; esac
 
 mkdir -p "$DEST"; cd "$DEST"
 fail=0
@@ -17,13 +22,30 @@ while read -r url; do
     url="${url%%$'\r'}"
     [ -z "$url" ] && continue
     rel="${url#"$BASE"}"                  # gtrace_v2/suite/name.champsim.gz
-    [ -f "$rel" ] && echo "SKIP $rel" && continue
+    expected="$(awk -F '\t' -v path="$rel" '$1 == path { print $2; exit }' "$MANIFEST")"
+    if [ -z "$expected" ]; then
+        echo "FAIL $rel: no size in manifest"; fail=1; continue
+    fi
+    if [ -f "$rel" ]; then
+        actual="$(wc -c < "$rel" | tr -d ' ')"
+        if [ "$actual" = "$expected" ]; then
+            echo "SKIP verified $rel ($actual bytes)"
+            continue
+        elif [ "$actual" -gt "$expected" ]; then
+            echo "FAIL $rel: existing file is larger than manifest ($actual > $expected)"
+            fail=1
+            continue
+        else
+            echo "RESUME $rel ($actual / $expected bytes)"
+        fi
+    fi
     mkdir -p "$(dirname "$rel")"
     if command -v aria2c >/dev/null 2>&1; then
         aria2c -c -x 16 -s 16 -q --dir="$(dirname "$rel")" -o "$(basename "$rel")" "$url" \
             || { echo "FAIL $rel"; fail=1; }
     elif command -v curl >/dev/null 2>&1; then
-        curl -fL -C - --retry 3 --output "$rel" "$url" \
+        curl -fL -C - --connect-timeout 30 --speed-time 60 --speed-limit 1024 \
+            --retry 5 --retry-all-errors --output "$rel" "$url" \
             || { echo "FAIL $rel"; fail=1; }
     else
         echo "FAIL $rel: install aria2c or curl"; fail=1

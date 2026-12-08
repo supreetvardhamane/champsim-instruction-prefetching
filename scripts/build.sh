@@ -25,6 +25,7 @@ fi
 vcpkg/vcpkg install
 
 ./config.sh --no-compile-all-modules dpc4/1C.fullBW.baseline.json
+python3 "$REPO_ROOT/scripts/fix_cpu_cache_bindings.py" "$CS/.csconfig/core_inst.cc.inc"
 make -j"$(nproc)"
 
 echo "--- smoke: --help (records real flag names) ---"
