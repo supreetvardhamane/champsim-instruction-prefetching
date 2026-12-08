@@ -76,4 +76,5 @@ added state is included.
 
 ## Prereg commit hash
 
-`260dd69` (the commit that first added this file, on branch `teammate-b`).
+`5417af2` (the commit that records the six-trace pilot subset, seed, and split
+rule on `main`; before any baseline or prefetcher simulation).

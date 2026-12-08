@@ -315,4 +315,4 @@ Consensus thread: [https://consensus.app/search/i-am-a-v-semester-cs-undergradua
 
 ### GitHub handoff status
 
-- Implemented in the shared local workspace after Teammate B's merged commit `4d7b676`; no Team C commit or pull request has been created yet.
+- Implemented in the shared workspace and committed on `main` as `5417af2` after Teammate B's merged commit `4d7b676`; the six-trace pilot preregistration is recorded in that commit before simulation. No pull request was created because the user requested a direct push to `main`.
