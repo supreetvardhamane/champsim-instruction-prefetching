@@ -4,7 +4,7 @@ This repository is the implementation workspace for comparing next-line, FDIP-st
 
 ## Current status
 
-Teammates A and B's implementation and handoff notes are merged. Teammate C's EIP and next-line variants compile against the pinned ChampSim API. A generated CPU cache-binding bug routed L1I callbacks to the ITLB; `scripts/fix_cpu_cache_bindings.py` corrects the generated binding after configuration. All six pilot traces pass manifest-size and gzip integrity checks. The 10 M + 50 M baseline survey and 15-run training grid are complete. Training selected next-line distance 4 (geomean speed-up 1.141417) and EIP 64 sets (1.001984); frozen held-out runs are next. Teammate D's FDIP variants remain pending and are not included. Do not treat `tests/dummy_metrics.csv` as experiment data.
+Teammates A and B's implementation and handoff notes are merged. Teammate C's EIP and next-line variants compile against the pinned ChampSim API. A generated CPU cache-binding bug routed L1I callbacks to the ITLB; `scripts/fix_cpu_cache_bindings.py` corrects the generated binding after configuration. All six pilot traces pass manifest-size and gzip integrity checks. The 10 M + 50 M baseline survey and 15-run training grid are complete. Training selected next-line distance 4 (geomean speed-up 1.141417) and EIP 64 sets (1.001984). Held-out validation is incomplete: two of three next-line held-out outputs exist only in scratch; no EIP held-out runs are recorded. Teammate D's four FDIP variants remain pending and are not included. Do not treat `tests/dummy_metrics.csv` as experiment data.
 
 ## Layout
 

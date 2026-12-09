@@ -73,9 +73,9 @@ NumPy is absent from the available Python environments, `scripts/bootstrap.py`
 uses the exact nonparametric bootstrap distribution for samples up to six
 traces (rather than 10,000 Monte Carlo resamples); the percentile definition
 and geometric-mean statistic are unchanged. The selected variants are marked
-`frozen: true` in `configs/grid.yaml` and this freeze must be committed before
-held-out runs.
-Freeze commit hash: `PENDING`.
+`frozen: true` in `configs/grid.yaml`; the freeze was committed before the
+held-out runs began.
+Freeze commit hash: `1d13266`.
 
 ## Statistics
 
