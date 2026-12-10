@@ -16,6 +16,8 @@ The project studies whether L1 instruction-cache (L1I) prefetching improves fron
 
 This is an empirical comparison, not a new prefetching technique.
 
+New to the project? Start with [the beginner's project guide](docs/project_guide.md), which explains the concepts, workflow, metrics, graphs, outputs, limitations, and common viva questions in plain language.
+
 ## Pilot results
 
 The following table reports the frozen variant in each family. Speed-up is the geometric mean of per-trace IPC ratios. Confidence intervals are 95% trace-level bootstrap intervals; `n` is the number of traces in that split.
@@ -58,7 +60,7 @@ The trace list, split, and selection protocol are in `traces/selected.csv` and `
 - **Coverage:** `(baseline L1I misses − L1I misses with prefetcher) / baseline L1I misses`.
 - **Storage:** declared bytes of added algorithmic state.
 
-Confidence intervals are calculated over trace-level speed-ups. For samples of up to six traces, `scripts/bootstrap.py` computes the exact nonparametric bootstrap distribution.
+Confidence intervals are calculated over trace-level speed-ups. When NumPy is unavailable, `scripts/bootstrap.py` computes the exact nonparametric bootstrap distribution for samples of up to six traces; when NumPy is installed, it uses 10,000 seeded bootstrap resamples.
 
 ## Implemented prefetchers
 
