@@ -33,33 +33,33 @@ variants:
     executable: 1C.fullBW.l1i_fdip_L2_q16
     family: fdip
     overlay: configs/overlays/l1i_fdip_L2_q16.json
-    status: pending
-    owner: teammate-d
+    param: L1I_FDIP_LOOKAHEAD=2,L1I_FDIP_QUEUE_DEPTH=16
+    status: ready
     frozen: false
 
   - name: l1i_fdip_L2_q32
     executable: 1C.fullBW.l1i_fdip_L2_q32
     family: fdip
     overlay: configs/overlays/l1i_fdip_L2_q32.json
-    status: pending
-    owner: teammate-d
+    param: L1I_FDIP_LOOKAHEAD=2,L1I_FDIP_QUEUE_DEPTH=32
+    status: ready
     frozen: false
 
   - name: l1i_fdip_L4_q16
     executable: 1C.fullBW.l1i_fdip_L4_q16
     family: fdip
     overlay: configs/overlays/l1i_fdip_L4_q16.json
-    status: pending
-    owner: teammate-d
+    param: L1I_FDIP_LOOKAHEAD=4,L1I_FDIP_QUEUE_DEPTH=16
+    status: ready
     frozen: false
 
   - name: l1i_fdip_L4_q32
     executable: 1C.fullBW.l1i_fdip_L4_q32
     family: fdip
     overlay: configs/overlays/l1i_fdip_L4_q32.json
-    status: pending
-    owner: teammate-d
-    frozen: false
+    param: L1I_FDIP_LOOKAHEAD=4,L1I_FDIP_QUEUE_DEPTH=32
+    status: ready
+    frozen: true
 
   - name: l1i_eip_s64_c2
     executable: 1C.fullBW.l1i_eip_s64_c2

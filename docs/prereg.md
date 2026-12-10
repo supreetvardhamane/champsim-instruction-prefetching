@@ -57,25 +57,27 @@ This file is committed before any prefetcher result is looked at (plan section
 
 ## Freeze
 
-One best ready variant per family chosen by training geomean speed-up; the
-FDIP family remains pending teammate D's implementation and is not frozen.
+One best ready variant per family chosen by training geomean speed-up.
 Training used only the three preselected training traces. Results:
 
 | Family | Frozen variant | Parameters | Training geomean speed-up (n=3) |
 |---|---|---|---:|
 | next-line | `l1i_nextline_d4` | distance 4 | 1.141417 |
 | EIP-style | `l1i_eip_s64_c2` | 64 sets, confidence 2 | 1.001984 |
+| FDIP-style | `l1i_fdip_L4_q32` | lookahead 4, queue 32 | 1.128146 |
 
 The next-line geomean values were 1.123185 (d1), 1.133258 (d2), and 1.141417
 (d4). The EIP values were 1.001984 (64 sets) and 1.000432 (128 sets).
+FDIP geomean speed-ups were 1.124267 (L2/q16), 1.122757 (L2/q32),
+1.128019 (L4/q16), and 1.128146 (L4/q32); the L4 intervals overlap.
 These are small-sample tuning results, not a claim of generalization. Since
 NumPy is absent from the available Python environments, `scripts/bootstrap.py`
 uses the exact nonparametric bootstrap distribution for samples up to six
 traces (rather than 10,000 Monte Carlo resamples); the percentile definition
 and geometric-mean statistic are unchanged. The selected variants are marked
-`frozen: true` in `configs/grid.yaml`; the freeze was committed before the
-held-out runs began.
-Freeze commit hash: `1d13266`.
+`frozen: true` in `configs/grid.yaml`. The C freeze (`1d13266`) preceded its
+held-out runs. The FDIP freeze and related changes remain local and will not be
+pushed without user authorization.
 
 ## Statistics
 
